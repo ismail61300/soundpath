@@ -11,6 +11,7 @@ effects, and route apps to different outputs. No account, no tracking, no third-
 - **Effects** for any app or the master output: Volume Overdrive (peak-limited), 10-band parametric EQ
   (presets, AutoEQ / Equalizer APO import), Boost (dynamics), output Balance.
 - **Audio Devices window**: nicknames, icons, hide, max volume, channel routing, sample rate.
+- Apps that stay silent for 5 minutes leave the panel (favourites stay); audio is released while the Mac sleeps.
 - Optional update check against GitHub Releases (off by default).
 - Global show/hide shortcut, optional Super Volume Keys (media keys control the output volume),
   light/dark theme, accent colour, 3–5 faders per row, 11 languages, first-launch tour.

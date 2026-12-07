@@ -82,6 +82,8 @@ final class MixerModel {
     @ObservationIgnored private let monitor = AudioProcessMonitor()
     @ObservationIgnored private let store = SettingsStore()
     @ObservationIgnored private var lastActive: [String: Date] = [:]
+    /// Last time each app made real sound (or was adjusted here); decides whether it stays in the panel.
+    @ObservationIgnored private var lastHeard: [String: Date] = [:]
     @ObservationIgnored private var retryAfter: [String: Date] = [:]
     @ObservationIgnored private var processObjects: [String: [AudioObjectID]] = [:]
     @ObservationIgnored private var housekeeping: Timer?
@@ -94,7 +96,13 @@ final class MixerModel {
     private let idleGrace: TimeInterval = 4
     /// Seconds of digital silence before the effect chain goes to sleep.
     private let idleBypassAfter: TimeInterval = 3
+    /// A non-favorite app that stays silent this long leaves the panel, even though it is still running.
+    nonisolated static let hideAfter: TimeInterval = 5 * 60
     static let meterFPS: Double = 12
+
+    nonisolated static func staysListed(lastHeard: Date?, now: Date) -> Bool {
+        lastHeard.map { now.timeIntervalSince($0) < hideAfter } ?? false
+    }
 
     init() {
         masterRow = AppRow(id: Self.masterID, name: L("sys.output"),
@@ -113,6 +121,10 @@ final class MixerModel {
         presets = store.allPresets
         monitor.onChange = { [weak self] in self?.queueReconcile() }
         engine.onRebuild = { [weak self] in self?.reconcile() }
+        engine.onSleep = { [weak self] in
+            self?.inputProbe.stop()
+            self?.inputMeter.reset()
+        }
         engine.onPluginFailure = { [weak self] name in self?.pluginFailed(name) }
         housekeeping = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated { self?.reconcile() }
@@ -145,6 +157,7 @@ final class MixerModel {
         let users = menuOpen ? Self.inputUserNames() : []
         if users != inputUserNames { inputUserNames = users }
         let wanted = menuOpen
+            && !engine.isSuspended
             && AVCaptureDevice.authorizationStatus(for: .audio) == .authorized
             && !users.isEmpty
         if wanted {
@@ -222,6 +235,7 @@ final class MixerModel {
         mutate(&s)
         guard s != row.settings else { return }
         row.settings = s
+        lastHeard[row.id] = Date()
         store[row.id] = s
         engine.chains[row.id]?.apply(s)
         if row.id == Self.masterID { engine.applyMaster(s) }
@@ -482,10 +496,17 @@ final class MixerModel {
         let now = Date()
 
         for app in apps {
-            if app.isRunningOutput { lastActive[app.id] = now }
+            if app.isRunningOutput {
+                lastActive[app.id] = now
+                // Some apps keep their output open while silent: when we can hear the tap, trust the signal.
+                let chain = engine.chains[app.id]
+                if chain?.isTapping != true || permission != .authorized || chain!.meter.secondsSinceSignal() < 2 {
+                    lastHeard[app.id] = now
+                }
+            }
             let settings = store[app.id]
             let recentlyActive = lastActive[app.id].map { now.timeIntervalSince($0) < idleGrace } ?? false
-            let wantsTap = canTap && processingAllowed(for: settings) && (app.isRunningOutput || recentlyActive || settings.needsPersistentTap)
+            let wantsTap = canTap && !engine.isSuspended && processingAllowed(for: settings) && (app.isRunningOutput || recentlyActive || settings.needsPersistentTap)
             if wantsTap {
                 ensureTap(app, settings: settings, now: now)
             } else if let chain = engine.chains[app.id], chain.isTapping {
@@ -494,14 +515,14 @@ final class MixerModel {
             }
         }
 
-        // Rows: favorites first (in user order), then apps that played this session.
+        // Rows: favorites first (in user order), then apps heard recently.
         var newRows: [AppRow] = []
         var used = Set<String>()
         for fav in store.favorites {
             newRows.append(row(for: fav.id, app: appsByID[fav.id], fallbackName: fav.name, favorite: true))
             used.insert(fav.id)
         }
-        for app in apps where !used.contains(app.id) && (lastActive[app.id] != nil || app.isRunningOutput) {
+        for app in apps where !used.contains(app.id) && Self.staysListed(lastHeard: lastHeard[app.id], now: now) {
             newRows.append(row(for: app.id, app: app, fallbackName: app.name, favorite: false))
         }
 
@@ -512,6 +533,7 @@ final class MixerModel {
             processObjects[id] = nil
         }
         for id in lastActive.keys where !liveIDs.contains(id) { lastActive[id] = nil }
+        for id in lastHeard.keys where !liveIDs.contains(id) { lastHeard[id] = nil }
 
         updateIdleState()
         logSignalChanges()

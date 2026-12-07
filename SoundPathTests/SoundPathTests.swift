@@ -114,3 +114,23 @@ final class UpdateCheckerTests: XCTestCase {
         XCTAssertFalse(UpdateChecker.isNewer("1..2", than: "0.1.0"))
     }
 }
+
+final class PanelListingTests: XCTestCase {
+    func testSilentAppLeavesPanelAfterTimeout() {
+        let now = Date()
+        XCTAssertTrue(MixerModel.staysListed(lastHeard: now.addingTimeInterval(-MixerModel.hideAfter + 1), now: now))
+        XCTAssertFalse(MixerModel.staysListed(lastHeard: now.addingTimeInterval(-MixerModel.hideAfter - 1), now: now))
+        XCTAssertFalse(MixerModel.staysListed(lastHeard: nil, now: now))
+    }
+}
+
+final class SleepTests: XCTestCase {
+    @MainActor func testEngineSuspendsWhenTheMacSleeps() {
+        let engine = AudioEngineController()
+        var released = false
+        engine.onSleep = { released = true }
+        NSWorkspace.shared.notificationCenter.post(name: NSWorkspace.willSleepNotification, object: nil)
+        XCTAssertTrue(engine.isSuspended)
+        XCTAssertTrue(released)
+    }
+}

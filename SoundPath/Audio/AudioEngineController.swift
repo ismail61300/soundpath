@@ -197,28 +197,57 @@ final class AudioEngineController {
     private var defaultHost: EngineHost { hosts[""]! }
 
     private var wakeObserver: NSObjectProtocol?
+    private var sleepObserver: NSObjectProtocol?
+    /// True from "will sleep" until the devices are back after a full wake; nothing may open audio meanwhile.
+    private(set) var isSuspended = false
+    private var sleepCount = 0
+    /// Called when the Mac is about to sleep, so the owner can release its own audio use.
+    var onSleep: (() -> Void)?
 
     init() {
         hosts[""] = makeHost(key: "")
+        // An open output stream keeps a multipoint Bluetooth headset on the sleeping Mac: let go of it.
+        sleepObserver = NSWorkspace.shared.notificationCenter.addObserver(
+            forName: NSWorkspace.willSleepNotification, object: nil, queue: .main
+        ) { [weak self] _ in
+            MainActor.assumeIsolated { self?.suspendForSleep() }
+        }
         // After sleep the output device and the process taps can be stale; restart them cleanly.
         wakeObserver = NSWorkspace.shared.notificationCenter.addObserver(
             forName: NSWorkspace.didWakeNotification, object: nil, queue: .main
         ) { [weak self] _ in
-            // Give CoreAudio a moment to bring the devices back before rebuilding.
-            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
-                MainActor.assumeIsolated { self?.restartAfterWake() }
+            MainActor.assumeIsolated {
+                let count = self?.sleepCount
+                // Give CoreAudio a moment to bring the devices back before rebuilding.
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+                    // Skip if the Mac went to sleep again in the meantime.
+                    MainActor.assumeIsolated { if self?.sleepCount == count { self?.restartAfterWake() } }
+                }
             }
+        }
+    }
+
+    private func suspendForSleep() {
+        log.notice("Going to sleep: releasing taps and output devices")
+        isSuspended = true
+        sleepCount += 1
+        stopAll()
+        onSleep?()
+    }
+
+    private func stopAll() {
+        for host in hosts.values {
+            for chain in host.attached.values { chain.stopTap() }
+            host.engine.stop()
         }
     }
 
     /// Stops every tap and engine; the owner's reconcile restarts the taps (and with them the engines).
     private func restartAfterWake() {
         log.notice("Wake from sleep: restarting taps and engines")
-        for host in hosts.values {
-            for chain in host.attached.values { chain.stopTap() }
-            host.engine.stop()
-            _ = host.rebuildIfNeeded()
-        }
+        stopAll()
+        isSuspended = false
+        for host in hosts.values { _ = host.rebuildIfNeeded() }
         onRebuild?()
     }
 
@@ -286,7 +315,8 @@ final class AudioEngineController {
 
     private func rebuild(_ host: EngineHost) {
         host.rebuildPending = false
-        guard hosts[host.key] === host else { return }
+        // Wake rebuilds every host anyway.
+        guard !isSuspended, hosts[host.key] === host else { return }
         // A redirect target that disappeared: fall back to the default output.
         if !host.key.isEmpty, !host.resolveDevice().isValid {
             for chain in Array(host.attached.values) {
