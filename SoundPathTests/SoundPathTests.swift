@@ -120,6 +120,17 @@ final class UpdateCheckerTests: XCTestCase {
         XCTAssertFalse(UpdateChecker.satisfies(calculator, nil))
     }
 
+    func testAutomaticCheckSchedule() {
+        func check(_ optedIn: Bool, _ atLaunch: Bool, hoursAgo: Double) -> Bool {
+            UpdateChecker.shouldCheck(optedIn: optedIn, atLaunch: atLaunch, lastSuccess: 1_000_000,
+                                      now: 1_000_000 + hoursAgo * 3600)
+        }
+        XCTAssertTrue(check(true, true, hoursAgo: 1))
+        XCTAssertFalse(check(true, false, hoursAgo: 23))
+        XCTAssertTrue(check(true, false, hoursAgo: 24))
+        XCTAssertFalse(check(false, true, hoursAgo: 48))
+    }
+
     func testRejectsMalformedVersions() {
         XCTAssertFalse(UpdateChecker.isNewer("latest", than: "0.1.0"))
         XCTAssertFalse(UpdateChecker.isNewer("9.9.9-beta", than: "0.1.0"))

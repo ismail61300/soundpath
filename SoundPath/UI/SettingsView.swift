@@ -69,6 +69,7 @@ private struct GeneralTab: View {
 
             Section {
                 Toggle(L("set.update.auto"), isOn: $updateAuto)
+                    .onChange(of: updateAuto) { _, on in if on { Task { await updates.check() } } }
                 LabeledContent {
                     switch updates.state {
                     case .available:

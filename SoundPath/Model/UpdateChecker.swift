@@ -2,7 +2,7 @@ import AppKit
 import Security
 
 /// Asks GitHub whether a newer release exists. This is SoundPath's only network request: it runs when
-/// the user presses "Check Now", or once a day at launch if they turned the daily check on. Nothing
+/// the user presses "Check Now", or at launch and then daily if they turned the daily check on. Nothing
 /// is sent except the request itself. A newer release is downloaded and installed only when the user
 /// asks for it, and only if it is signed by the same developer as the running app.
 @MainActor @Observable
@@ -47,19 +47,29 @@ final class UpdateChecker {
         return false
     }
 
-    /// Daily check for users who opted in; `lastCheck` keeps it to once per 24 hours.
-    func checkIfDue() async {
-        let defaults = UserDefaults.standard
-        guard defaults.bool(forKey: PrefKey.updateAuto) else { return }
-        let last = defaults.double(forKey: PrefKey.updateLastCheck)
-        guard Date().timeIntervalSince1970 - last > 24 * 3600 else { return }
-        await check()
+    /// For users who opted in: once at launch (the result is not stored), then every 24 hours.
+    /// Wakes hourly, so a failed check is retried within the hour.
+    func runAutomaticChecks() async {
+        var atLaunch = true
+        while !Task.isCancelled {
+            let defaults = UserDefaults.standard
+            if Self.shouldCheck(optedIn: defaults.bool(forKey: PrefKey.updateAuto), atLaunch: atLaunch,
+                                lastSuccess: defaults.double(forKey: PrefKey.updateLastCheck),
+                                now: Date().timeIntervalSince1970) {
+                await check()
+            }
+            atLaunch = false
+            try? await Task.sleep(for: .seconds(3600))
+        }
+    }
+
+    nonisolated static func shouldCheck(optedIn: Bool, atLaunch: Bool, lastSuccess: Double, now: Double) -> Bool {
+        optedIn && (atLaunch || now - lastSuccess >= 24 * 3600)
     }
 
     func check() async {
         guard state != .checking, state != .installing else { return }
         state = .checking
-        UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: PrefKey.updateLastCheck)
 
         let config = URLSessionConfiguration.ephemeral // no cookies, no cache on disk
         config.timeoutIntervalForRequest = 10
@@ -79,6 +89,7 @@ final class UpdateChecker {
             state = Self.isNewer(version, than: Self.currentVersion)
                 ? .available(version: version, page: url, dmg: dmg.flatMap { URL(string: $0.browser_download_url) })
                 : .upToDate
+            UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: PrefKey.updateLastCheck)
         } catch {
             state = .failed
         }
