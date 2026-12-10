@@ -178,6 +178,7 @@ struct MenuContentView: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true) // wrap in longer languages instead of truncating
         }
         .padding(24)
         .frame(maxWidth: .infinity)

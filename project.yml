@@ -23,8 +23,8 @@ targets:
       path: SoundPath/Info.plist
       properties:
         CFBundleDisplayName: SoundPath
-        CFBundleShortVersionString: "0.3.0"
-        CFBundleVersion: "3"
+        CFBundleShortVersionString: "0.3.1"
+        CFBundleVersion: "4"
         LSUIElement: true
         LSApplicationCategoryType: public.app-category.utilities
         NSMicrophoneUsageDescription: "SoundPath shows the live input level of your microphone in the Audio Devices window."

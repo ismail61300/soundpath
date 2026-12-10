@@ -405,7 +405,7 @@ struct ChannelStrip<Controls: View>: View {
                 .buttonStyle(.plain)
                 .disabled(onMute == nil)
 
-                Text(Double(volume).formatted(.percent.precision(.fractionLength(0))))
+                Text(Double(volume), format: .percent.precision(.fractionLength(0))) // follows the UI language
                     .font(.system(size: 12).monospacedDigit())
                     .foregroundStyle(muted ? AnyShapeStyle(.red) : AnyShapeStyle(.secondary))
             }
