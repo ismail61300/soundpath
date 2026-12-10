@@ -86,8 +86,8 @@ struct MenuContentView: View {
                 model.panelPinned.toggle()
             }
             Menu {
-                if case .available(let version, let url) = UpdateChecker.shared.state {
-                    Button(L("set.update.available", version)) { NSWorkspace.shared.open(url) }
+                if case .available(let version, _, _) = UpdateChecker.shared.state {
+                    Button(L("set.update.available", version)) { Task { await UpdateChecker.shared.install() } }
                     Divider()
                 }
                 Button(L("set.openMenu")) { openSettings() }

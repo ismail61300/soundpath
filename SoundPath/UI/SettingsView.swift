@@ -71,8 +71,10 @@ private struct GeneralTab: View {
                 Toggle(L("set.update.auto"), isOn: $updateAuto)
                 LabeledContent {
                     switch updates.state {
-                    case .available(_, let url):
-                        Button(L("set.update.download")) { NSWorkspace.shared.open(url) }
+                    case .available:
+                        Button(L("set.update.install")) { Task { await updates.install() } }
+                    case .installing:
+                        ProgressView().controlSize(.small)
                     default:
                         Button(L("set.update.check")) { Task { await updates.check() } }
                             .disabled(updates.state == .checking)
@@ -129,7 +131,8 @@ private struct GeneralTab: View {
         case .idle: return L("set.version") + " " + UpdateChecker.currentVersion
         case .checking: return L("set.update.checking")
         case .upToDate: return L("set.update.uptodate")
-        case .available(let version, _): return L("set.update.available", version)
+        case .available(let version, _, _): return L("set.update.available", version)
+        case .installing: return L("set.update.installing")
         case .failed: return L("set.update.failed")
         }
     }

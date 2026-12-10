@@ -212,6 +212,7 @@
 "set.update.checking" = "Checking…";
 "set.update.uptodate" = "SoundPath is up to date";
 "set.update.available" = "Version %@ is available";
-"set.update.download" = "Download";
+"set.update.install" = "Install and Restart";
+"set.update.installing" = "Installing…";
 "set.update.failed" = "Couldn't check for updates";
 "set.update.note" = "Contacts github.com only when you check. Nothing else is sent.";

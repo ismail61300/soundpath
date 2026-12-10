@@ -1,3 +1,4 @@
+import Security
 import XCTest
 @testable import SoundPath
 
@@ -105,6 +106,18 @@ final class UpdateCheckerTests: XCTestCase {
         XCTAssertTrue(UpdateChecker.isNewer("0.1.0.1", than: "0.1.0"))
         XCTAssertFalse(UpdateChecker.isNewer("0.1.0", than: "0.1.0"))
         XCTAssertFalse(UpdateChecker.isNewer("0.0.9", than: "0.1.0"))
+    }
+
+    func testUpdateMustSatisfyRequirement() {
+        let calculator = URL(fileURLWithPath: "/System/Applications/Calculator.app")
+        func requirement(_ text: String) -> SecRequirement? {
+            var result: SecRequirement?
+            SecRequirementCreateWithString(text as CFString, [], &result)
+            return result
+        }
+        XCTAssertTrue(UpdateChecker.satisfies(calculator, requirement("anchor apple")))
+        XCTAssertFalse(UpdateChecker.satisfies(calculator, requirement("identifier \"com.soundpath.SoundPath\"")))
+        XCTAssertFalse(UpdateChecker.satisfies(calculator, nil))
     }
 
     func testRejectsMalformedVersions() {

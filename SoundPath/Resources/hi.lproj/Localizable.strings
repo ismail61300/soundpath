@@ -212,6 +212,7 @@
 "set.update.checking" = "जाँच हो रही है…";
 "set.update.uptodate" = "SoundPath अप टू डेट है";
 "set.update.available" = "संस्करण %@ उपलब्ध है";
-"set.update.download" = "डाउनलोड करें";
+"set.update.install" = "इंस्टॉल करें और फिर से शुरू करें";
+"set.update.installing" = "इंस्टॉल हो रहा है…";
 "set.update.failed" = "अपडेट की जाँच नहीं हो सकी";
 "set.update.note" = "केवल जाँच करने पर github.com से संपर्क होता है। और कुछ नहीं भेजा जाता।";

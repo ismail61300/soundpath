@@ -212,6 +212,7 @@
 "set.update.checking" = "جارٍ التحقق…";
 "set.update.uptodate" = "‏SoundPath محدَّث";
 "set.update.available" = "الإصدار %@ متاح";
-"set.update.download" = "تنزيل";
+"set.update.install" = "تثبيت وإعادة التشغيل";
+"set.update.installing" = "جارٍ التثبيت…";
 "set.update.failed" = "تعذّر التحقق من التحديثات";
 "set.update.note" = "يتصل بـ github.com فقط عند التحقق. لا يُرسل أي شيء آخر.";

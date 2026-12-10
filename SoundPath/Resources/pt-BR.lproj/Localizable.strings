@@ -212,6 +212,7 @@
 "set.update.checking" = "Verificando…";
 "set.update.uptodate" = "O SoundPath está atualizado";
 "set.update.available" = "A versão %@ está disponível";
-"set.update.download" = "Baixar";
+"set.update.install" = "Instalar e reiniciar";
+"set.update.installing" = "Instalando…";
 "set.update.failed" = "Não foi possível verificar atualizações";
 "set.update.note" = "Conecta-se ao github.com apenas quando você verifica. Nada mais é enviado.";

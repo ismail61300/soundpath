@@ -12,7 +12,7 @@ effects, and route apps to different outputs. No account, no tracking, no third-
   (presets, AutoEQ / Equalizer APO import), Boost (dynamics), output Balance.
 - **Audio Devices window**: nicknames, icons, hide, max volume, channel routing, sample rate.
 - Apps that stay silent for 5 minutes leave the panel (favourites stay); audio is released while the Mac sleeps.
-- Optional update check against GitHub Releases (off by default).
+- Optional update check against GitHub Releases (off by default), with one-click install.
 - Global show/hide shortcut, optional Super Volume Keys (media keys control the output volume),
   light/dark theme, accent colour, 3–5 faders per row, 11 languages, first-launch tour.
 
@@ -37,8 +37,9 @@ and keeps the permissions across updates.
 
 SoundPath never records or stores audio. Its only network request is the optional update check
 (Settings → Updates): one HTTPS call to the GitHub releases API, when you press *Check Now* or, if you
-turned it on, once a day. Nothing is sent besides the request itself, and nothing is downloaded or
-installed automatically.
+turned it on, once a day. Nothing is sent besides the request itself. When a newer version exists,
+*Install and Restart* downloads it and installs it, only if it is signed by the same developer as
+the app you are running. Nothing is downloaded until you click.
 
 ## How it works, and its limits
 

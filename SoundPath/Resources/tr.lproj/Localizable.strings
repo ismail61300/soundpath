@@ -212,6 +212,7 @@
 "set.update.checking" = "Kontrol ediliyor…";
 "set.update.uptodate" = "SoundPath güncel";
 "set.update.available" = "%@ sürümü mevcut";
-"set.update.download" = "İndir";
+"set.update.install" = "Kur ve Yeniden Başlat";
+"set.update.installing" = "Kuruluyor…";
 "set.update.failed" = "Güncellemeler kontrol edilemedi";
 "set.update.note" = "Yalnızca kontrol ettiğinde github.com'a bağlanır. Başka hiçbir şey gönderilmez.";

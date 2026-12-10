@@ -212,6 +212,7 @@
 "set.update.checking" = "Recherche…";
 "set.update.uptodate" = "SoundPath est à jour";
 "set.update.available" = "La version %@ est disponible";
-"set.update.download" = "Télécharger";
+"set.update.install" = "Installer et redémarrer";
+"set.update.installing" = "Installation…";
 "set.update.failed" = "Impossible de rechercher les mises à jour";
 "set.update.note" = "Se connecte à github.com uniquement lors d'une recherche. Rien d'autre n'est envoyé.";

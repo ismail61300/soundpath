@@ -212,6 +212,7 @@
 "set.update.checking" = "দেখা হচ্ছে…";
 "set.update.uptodate" = "SoundPath আপ টু ডেট";
 "set.update.available" = "সংস্করণ %@ পাওয়া যাচ্ছে";
-"set.update.download" = "ডাউনলোড";
+"set.update.install" = "ইনস্টল করে আবার চালু করুন";
+"set.update.installing" = "ইনস্টল হচ্ছে…";
 "set.update.failed" = "আপডেট দেখা যায়নি";
 "set.update.note" = "শুধু যাচাই করার সময় github.com-এ যোগাযোগ করে। অন্য কিছু পাঠানো হয় না।";
