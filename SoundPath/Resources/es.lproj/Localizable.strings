@@ -142,7 +142,7 @@
 "row.unfavorite" = "Eliminar de Favoritos";
 "row.unmute" = "Activar sonido";
 "row.volume" = "Volumen de %@";
-"set.accent" = "Color de énfasis:";
+"set.accent" = "Color de énfasis";
 "set.accent.blue" = "Azul";
 "set.accent.graphite" = "Grafito";
 "set.accent.green" = "Verde";
@@ -153,7 +153,6 @@
 "set.accent.system" = "Igual que el sistema";
 "set.accent.yellow" = "Amarillo";
 "set.accessibility" = "Se necesita el permiso de Accesibilidad para leer las teclas de volumen.";
-"set.built" = "Compilado";
 "set.icon.hifi" = "Altavoz Hi-Fi";
 "set.icon.note" = "Nota musical";
 "set.icon.sliders" = "Controles deslizantes";
@@ -167,8 +166,7 @@
 "set.openMenu" = "Ajustes…";
 "set.record" = "Haz clic para grabar el atajo";
 "set.recording" = "Pulsa el atajo…";
-"set.shortcut" = "Atajo global";
-"set.showHide" = "Mostrar/ocultar SoundPath:";
+"set.showHide" = "Mostrar/ocultar SoundPath";
 "set.superKeys" = "Teclas de volumen avanzadas";
 "set.superKeys.desc" = "Activa el control de volumen del teclado en dispositivos de audio que no lo admiten de forma nativa.";
 "set.tab.appearance" = "Apariencia";

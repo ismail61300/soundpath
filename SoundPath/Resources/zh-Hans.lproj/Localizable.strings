@@ -142,7 +142,7 @@
 "row.unfavorite" = "从个人收藏中移除";
 "row.unmute" = "取消静音";
 "row.volume" = "%@ 音量";
-"set.accent" = "强调色：";
+"set.accent" = "强调色";
 "set.accent.blue" = "蓝色";
 "set.accent.graphite" = "石墨色";
 "set.accent.green" = "绿色";
@@ -153,7 +153,6 @@
 "set.accent.system" = "跟随系统";
 "set.accent.yellow" = "黄色";
 "set.accessibility" = "读取音量键需要“辅助功能”权限。";
-"set.built" = "构建时间";
 "set.icon.hifi" = "高保真扬声器";
 "set.icon.note" = "音符";
 "set.icon.sliders" = "滑块";
@@ -167,8 +166,7 @@
 "set.openMenu" = "设置…";
 "set.record" = "点按以录制快捷键";
 "set.recording" = "请按下快捷键…";
-"set.shortcut" = "全局快捷键";
-"set.showHide" = "显示/隐藏 SoundPath：";
+"set.showHide" = "显示/隐藏 SoundPath";
 "set.superKeys" = "超级音量键";
 "set.superKeys.desc" = "为原生不支持键盘音量控制的音频设备启用键盘音量控制。";
 "set.tab.appearance" = "外观";

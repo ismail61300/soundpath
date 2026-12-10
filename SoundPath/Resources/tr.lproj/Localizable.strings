@@ -142,7 +142,7 @@
 "row.unfavorite" = "Favorilerden Kaldır";
 "row.unmute" = "Sesi aç";
 "row.volume" = "%@ ses düzeyi";
-"set.accent" = "Vurgu rengi:";
+"set.accent" = "Vurgu Rengi";
 "set.accent.blue" = "Mavi";
 "set.accent.graphite" = "Grafit";
 "set.accent.green" = "Yeşil";
@@ -153,7 +153,6 @@
 "set.accent.system" = "Sistemi Takip Et";
 "set.accent.yellow" = "Sarı";
 "set.accessibility" = "Ses tuşlarını okumak için Erişilebilirlik izni gerekir.";
-"set.built" = "Derleme zamanı";
 "set.icon.hifi" = "Hi-Fi Hoparlör";
 "set.icon.note" = "Müzik Notası";
 "set.icon.sliders" = "Sürgüler";
@@ -161,14 +160,13 @@
 "set.icon.volume" = "Ses Seviyesi (çıkışı izler)";
 "set.icon.waveform" = "Dalga Formu";
 "set.kbd" = "Klavye Ses Kontrolleri";
-"set.login" = "SoundPath'i oturum açılışında başlat";
+"set.login" = "SoundPath'i Oturum Açılışında Başlat";
 "set.menuIcon" = "Menü Çubuğu Simgesi";
 "set.openAccessibility" = "Erişilebilirlik Ayarlarını Aç";
 "set.openMenu" = "Ayarlar…";
 "set.record" = "Kısayol kaydetmek için tıklayın";
 "set.recording" = "Kısayola basın…";
-"set.shortcut" = "Genel Kısayol";
-"set.showHide" = "SoundPath'i Göster/Gizle:";
+"set.showHide" = "SoundPath'i Göster/Gizle";
 "set.superKeys" = "Süper Ses Tuşları";
 "set.superKeys.desc" = "Klavye ses tuşlarını, bunu doğal olarak desteklemeyen ses aygıtlarında da çalıştırır.";
 "set.tab.appearance" = "Görünüm";
@@ -185,7 +183,7 @@
 "sys.output" = "Çıkış";
 "sys.soundEffects" = "Ses Efektleri";
 "sys.systemSounds" = "Sistem Sesleri";
-"set.columns" = "Satır başına kaydırıcı";
+"set.columns" = "Satır Başına Kaydırıcı";
 "sys.inUse" = "Kullanımda";
 "sys.inUseBy" = "%@ kullanıyor";
 "set.login.failed" = "Girişte başlatma ayarı değiştirilemedi. SoundPath'i Uygulamalar klasörüne taşıyıp tekrar dene.";
@@ -207,7 +205,7 @@
 "onb.back" = "Geri";
 "onb.done" = "Başla";
 "set.update" = "Güncellemeler";
-"set.update.auto" = "Güncellemeleri günlük kontrol et";
+"set.update.auto" = "Güncellemeleri Günlük Kontrol Et";
 "set.update.check" = "Şimdi Kontrol Et";
 "set.update.checking" = "Kontrol ediliyor…";
 "set.update.uptodate" = "SoundPath güncel";

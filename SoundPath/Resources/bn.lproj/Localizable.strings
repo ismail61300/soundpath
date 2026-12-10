@@ -142,7 +142,7 @@
 "row.unfavorite" = "পছন্দসই থেকে সরান";
 "row.unmute" = "শব্দ চালু করুন";
 "row.volume" = "%@ ভলিউম";
-"set.accent" = "অ্যাকসেন্ট রং:";
+"set.accent" = "অ্যাকসেন্ট রং";
 "set.accent.blue" = "নীল";
 "set.accent.graphite" = "গ্রাফাইট";
 "set.accent.green" = "সবুজ";
@@ -153,7 +153,6 @@
 "set.accent.system" = "সিস্টেম অনুযায়ী";
 "set.accent.yellow" = "হলুদ";
 "set.accessibility" = "ভলিউম কী পড়তে অ্যাক্সেসিবিলিটি অনুমতি লাগে।";
-"set.built" = "বিল্ডের সময়";
 "set.icon.hifi" = "হাই-ফাই স্পিকার";
 "set.icon.note" = "সুরের নোট";
 "set.icon.sliders" = "স্লাইডার";
@@ -167,8 +166,7 @@
 "set.openMenu" = "সেটিংস…";
 "set.record" = "শর্টকাট রেকর্ড করতে ক্লিক করুন";
 "set.recording" = "শর্টকাট চাপুন…";
-"set.shortcut" = "গ্লোবাল শর্টকাট";
-"set.showHide" = "SoundPath দেখান/লুকান:";
+"set.showHide" = "SoundPath দেখান/লুকান";
 "set.superKeys" = "সুপার ভলিউম কী";
 "set.superKeys.desc" = "যেসব অডিও ডিভাইস স্বাভাবিকভাবে এটি সমর্থন করে না, সেগুলোর জন্য কীবোর্ড ভলিউম নিয়ন্ত্রণ চালু করে।";
 "set.tab.appearance" = "চেহারা";

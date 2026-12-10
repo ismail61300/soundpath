@@ -142,7 +142,7 @@
 "row.unfavorite" = "إزالة من المفضلة";
 "row.unmute" = "إلغاء الكتم";
 "row.volume" = "مستوى صوت %@";
-"set.accent" = "لون التمييز:";
+"set.accent" = "لون التمييز";
 "set.accent.blue" = "أزرق";
 "set.accent.graphite" = "رمادي غرافيت";
 "set.accent.green" = "أخضر";
@@ -153,7 +153,6 @@
 "set.accent.system" = "مطابقة النظام";
 "set.accent.yellow" = "أصفر";
 "set.accessibility" = "يتطلب إذن «تسهيلات الاستخدام» لقراءة مفاتيح الصوت.";
-"set.built" = "وقت البناء";
 "set.icon.hifi" = "مكبّر صوت Hi-Fi";
 "set.icon.note" = "نغمة موسيقية";
 "set.icon.sliders" = "منزلقات";
@@ -167,8 +166,7 @@
 "set.openMenu" = "الإعدادات…";
 "set.record" = "انقر لتسجيل الاختصار";
 "set.recording" = "اضغط على الاختصار…";
-"set.shortcut" = "اختصار عام";
-"set.showHide" = "إظهار/إخفاء SoundPath:";
+"set.showHide" = "إظهار/إخفاء SoundPath";
 "set.superKeys" = "مفاتيح الصوت المتقدمة";
 "set.superKeys.desc" = "تفعّل التحكم بمستوى الصوت من لوحة المفاتيح لأجهزة الصوت التي لا تدعمه أصلًا.";
 "set.tab.appearance" = "المظهر";

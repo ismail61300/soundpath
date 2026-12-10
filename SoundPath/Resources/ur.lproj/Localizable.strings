@@ -142,7 +142,7 @@
 "row.unfavorite" = "پسندیدہ سے ہٹائیں";
 "row.unmute" = "آواز کھولیں";
 "row.volume" = "‏%@ والیوم";
-"set.accent" = "ایکسنٹ رنگ:";
+"set.accent" = "ایکسنٹ رنگ";
 "set.accent.blue" = "نیلا";
 "set.accent.graphite" = "گریفائٹ";
 "set.accent.green" = "سبز";
@@ -153,7 +153,6 @@
 "set.accent.system" = "سسٹم کے مطابق";
 "set.accent.yellow" = "پیلا";
 "set.accessibility" = "والیوم کیز پڑھنے کے لیے ایکسیسبیلٹی کی اجازت درکار ہے۔";
-"set.built" = "تیار ہونے کا وقت";
 "set.icon.hifi" = "ہائی فائی اسپیکر";
 "set.icon.note" = "میوزک نوٹ";
 "set.icon.sliders" = "سلائیڈرز";
@@ -167,8 +166,7 @@
 "set.openMenu" = "ترتیبات…";
 "set.record" = "شارٹ کٹ ریکارڈ کرنے کے لیے کلک کریں";
 "set.recording" = "شارٹ کٹ دبائیں…";
-"set.shortcut" = "عالمی شارٹ کٹ";
-"set.showHide" = "‏SoundPath دکھائیں/چھپائیں:";
+"set.showHide" = "‏SoundPath دکھائیں/چھپائیں";
 "set.superKeys" = "سپر والیوم کیز";
 "set.superKeys.desc" = "ان آڈیو آلات کے لیے کی بورڈ والیوم کنٹرول فعال کرتا ہے جو اسے اصل میں سپورٹ نہیں کرتے۔";
 "set.tab.appearance" = "ظاہری شکل";

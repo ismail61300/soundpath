@@ -34,23 +34,13 @@ private struct GeneralTab: View {
         Form {
             Section {
                 Toggle(L("set.login"), isOn: Binding(get: { launchAtLogin }, set: setLaunchAtLogin))
-            }
-
-            Section {
-                LabeledContent(L("set.version")) {
-                    Text(Self.versionText).foregroundStyle(.secondary).textSelection(.enabled)
-                }
-                LabeledContent(L("set.built")) {
-                    Text(Self.buildDate).foregroundStyle(.secondary).textSelection(.enabled)
-                }
-            }
-
-            Section(L("set.shortcut")) {
                 LabeledContent(L("set.showHide")) { ShortcutRecorder(json: $shortcutJSON) }
             }
 
             Section {
-                Toggle(L("set.superKeys"), isOn: Binding(get: { superKeys }, set: setSuperKeys))
+                Toggle(isOn: Binding(get: { superKeys }, set: setSuperKeys)) {
+                    HStack(spacing: 6) { Text(L("set.superKeys")); InfoButton(text: L("set.superKeys.desc")) }
+                }
                 if superKeys && !trusted {
                     LabeledContent {
                         Button(L("set.openAccessibility")) {
@@ -63,8 +53,6 @@ private struct GeneralTab: View {
                 }
             } header: {
                 Text(L("set.kbd"))
-            } footer: {
-                Text(L("set.superKeys.desc"))
             }
 
             Section {
@@ -81,7 +69,13 @@ private struct GeneralTab: View {
                             .disabled(updates.state == .checking)
                     }
                 } label: {
-                    Text(updateStatus).foregroundStyle(.secondary)
+                    // Version always shows; the last check's result goes under it.
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(L("set.version") + " " + Self.versionText).textSelection(.enabled)
+                        if updates.state != .idle {
+                            Text(updateStatus).font(.callout).foregroundStyle(.secondary)
+                        }
+                    }
                 }
             } header: {
                 Text(L("set.update"))
@@ -129,7 +123,7 @@ private struct GeneralTab: View {
 
     private var updateStatus: String {
         switch updates.state {
-        case .idle: return L("set.version") + " " + UpdateChecker.currentVersion
+        case .idle: return ""
         case .checking: return L("set.update.checking")
         case .upToDate: return L("set.update.uptodate")
         case .available(let version, _, _): return L("set.update.available", version)
@@ -141,14 +135,6 @@ private struct GeneralTab: View {
     private static var versionText: String {
         let info = Bundle.main.infoDictionary
         return "\(info?["CFBundleShortVersionString"] as? String ?? "?") (\(info?["CFBundleVersion"] as? String ?? "?"))"
-    }
-
-    /// When this binary was linked: lets you tell a fresh build from an old one at a glance.
-    private static var buildDate: String {
-        guard let url = Bundle.main.executableURL,
-              let date = (try? url.resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate
-        else { return "?" }
-        return date.formatted(date: .abbreviated, time: .standard)
     }
 
     private func setLaunchAtLogin(_ on: Bool) {
@@ -165,6 +151,27 @@ private struct GeneralTab: View {
         superKeys = on
         if on, !MediaKeyTap.isTrusted { MediaKeyTap.requestTrust() }
         trusted = MediaKeyTap.isTrusted
+    }
+}
+
+/// ⓘ next to a setting; its explanation opens in a popover instead of a section footer.
+private struct InfoButton: View {
+    let text: String
+    @State private var shown = false
+
+    var body: some View {
+        Button { shown.toggle() } label: { Image(systemName: "info.circle") }
+            .buttonStyle(.borderless)
+            .foregroundStyle(.secondary)
+            .accessibilityLabel(text)
+            .popover(isPresented: $shown, arrowEdge: .bottom) {
+                Text(text)
+                    .font(.callout)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(width: 280, alignment: .leading)
+                    .padding(14)
+                    .localizedEnvironment()
+            }
     }
 }
 

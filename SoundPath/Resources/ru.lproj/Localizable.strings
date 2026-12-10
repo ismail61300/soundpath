@@ -142,7 +142,7 @@
 "row.unfavorite" = "Удалить из избранного";
 "row.unmute" = "Включить звук";
 "row.volume" = "Громкость: %@";
-"set.accent" = "Цвет акцента:";
+"set.accent" = "Цвет акцента";
 "set.accent.blue" = "Синий";
 "set.accent.graphite" = "Графитовый";
 "set.accent.green" = "Зелёный";
@@ -153,7 +153,6 @@
 "set.accent.system" = "Как в системе";
 "set.accent.yellow" = "Жёлтый";
 "set.accessibility" = "Для чтения клавиш громкости нужно разрешение «Универсальный доступ».";
-"set.built" = "Сборка";
 "set.icon.hifi" = "Hi-Fi динамик";
 "set.icon.note" = "Нота";
 "set.icon.sliders" = "Ползунки";
@@ -167,8 +166,7 @@
 "set.openMenu" = "Настройки…";
 "set.record" = "Нажмите, чтобы записать сочетание";
 "set.recording" = "Нажмите сочетание клавиш…";
-"set.shortcut" = "Глобальное сочетание клавиш";
-"set.showHide" = "Показать/скрыть SoundPath:";
+"set.showHide" = "Показать/скрыть SoundPath";
 "set.superKeys" = "Расширенные клавиши громкости";
 "set.superKeys.desc" = "Включает управление громкостью с клавиатуры для аудиоустройств, которые не поддерживают его самостоятельно.";
 "set.tab.appearance" = "Оформление";

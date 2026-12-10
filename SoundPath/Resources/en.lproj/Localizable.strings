@@ -142,7 +142,7 @@
 "row.unfavorite" = "Remove from Favorites";
 "row.unmute" = "Unmute";
 "row.volume" = "%@ volume";
-"set.accent" = "Accent color:";
+"set.accent" = "Accent Color";
 "set.accent.blue" = "Blue";
 "set.accent.graphite" = "Graphite";
 "set.accent.green" = "Green";
@@ -153,7 +153,6 @@
 "set.accent.system" = "Match System";
 "set.accent.yellow" = "Yellow";
 "set.accessibility" = "Requires Accessibility permission to read the volume keys.";
-"set.built" = "Built";
 "set.icon.hifi" = "Hi-Fi Speaker";
 "set.icon.note" = "Music Note";
 "set.icon.sliders" = "Sliders";
@@ -167,8 +166,7 @@
 "set.openMenu" = "Settings…";
 "set.record" = "Click to record shortcut";
 "set.recording" = "Press the shortcut…";
-"set.shortcut" = "Global Shortcut";
-"set.showHide" = "Show/Hide SoundPath:";
+"set.showHide" = "Show/Hide SoundPath";
 "set.superKeys" = "Super Volume Keys";
 "set.superKeys.desc" = "Enables keyboard volume control for audio devices that do not natively support it.";
 "set.tab.appearance" = "Appearance";
@@ -185,7 +183,7 @@
 "sys.output" = "Output";
 "sys.soundEffects" = "Sound Effects";
 "sys.systemSounds" = "System Sounds";
-"set.columns" = "Sliders per row";
+"set.columns" = "Sliders per Row";
 "sys.inUse" = "In use";
 "sys.inUseBy" = "In use by %@";
 "set.login.failed" = "Couldn't change Start at Login. Move SoundPath to the Applications folder and try again.";
@@ -207,7 +205,7 @@
 "onb.back" = "Back";
 "onb.done" = "Get started";
 "set.update" = "Updates";
-"set.update.auto" = "Check for updates daily";
+"set.update.auto" = "Check for Updates Daily";
 "set.update.check" = "Check Now";
 "set.update.checking" = "Checking…";
 "set.update.uptodate" = "SoundPath is up to date";
