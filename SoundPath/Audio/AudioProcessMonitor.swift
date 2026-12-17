@@ -51,17 +51,20 @@ final class AudioProcessMonitor {
             let owner = Self.responsiblePID(for: pid)
             guard owner != ownPID else { continue }
             let app = NSRunningApplication(processIdentifier: owner) ?? NSRunningApplication(processIdentifier: pid)
-            let bundleID = app?.bundleIdentifier ?? object.processBundleID
+            // Daemons report an empty bundle ID; treat it as none so they don't all share one slider.
+            let bundleID = (app?.bundleIdentifier ?? object.processBundleID).flatMap { $0.isEmpty ? nil : $0 }
             // System processes (daemons, Siri, Control Center …) are not user apps; the "System" card covers them.
             if Self.isSystemProcess(owner) { continue }
-            let key = bundleID ?? "pid:\(owner)"
+            // iOS Simulator audio is played by several CoreSimulator helpers at once: one slider for all.
+            let simulator = Self.isSimulatorHost(owner) || Self.isSimulatorHost(pid)
+            let key = Self.groupKey(bundleID: bundleID, owner: owner, simulator: simulator)
 
             if var group = groups[key] {
                 group.processObjects.append(object)
                 group.isRunningOutput = group.isRunningOutput || running
                 groups[key] = group
             } else {
-                let name = Self.firstNonEmpty(app?.localizedName, Self.processName(owner), Self.processName(pid),
+                let name = simulator ? "iOS Simulator" : Self.firstNonEmpty(app?.localizedName, Self.processName(owner), Self.processName(pid),
                                               bundleID?.split(separator: ".").last.map(String.init)) ?? "PID \(pid)"
                 groups[key] = AudioAppInfo(id: key, name: name, bundleID: bundleID,
                                            primaryPID: app?.processIdentifier ?? owner,
@@ -136,6 +139,19 @@ final class AudioProcessMonitor {
     /// Only the OS cryptex (system frameworks) counts as system.
     private static let systemPrefixes = ["/usr/", "/sbin/", "/bin/", "/System/Library/", "/System/iOSSupport/",
                                          "/System/Volumes/Preboot/Cryptexes/OS/", "/private/"]
+
+    /// Settings key of the simulator group; kept from when only the trampoline was listed, so saved volumes carry over.
+    nonisolated static let simulatorKey = "com.apple.CoreSimulator.SimulatorTrampoline"
+
+    nonisolated static func groupKey(bundleID: String?, owner: pid_t, simulator: Bool) -> String {
+        simulator ? simulatorKey : (bundleID.flatMap { $0.isEmpty ? nil : $0 } ?? "pid:\(owner)")
+    }
+
+    static func isSimulatorHost(_ pid: pid_t) -> Bool {
+        var path = [CChar](repeating: 0, count: 4 * Int(MAXPATHLEN))
+        guard proc_pidpath(pid, &path, UInt32(path.count)) > 0 else { return false }
+        return String(cString: path).hasPrefix("/Library/Developer/PrivateFrameworks/CoreSimulator.framework/")
+    }
 
     static func isSystemProcess(_ pid: pid_t) -> Bool {
         var path = [CChar](repeating: 0, count: 4 * Int(MAXPATHLEN))

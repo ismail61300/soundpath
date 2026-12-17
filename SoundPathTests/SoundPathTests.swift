@@ -139,6 +139,16 @@ final class UpdateCheckerTests: XCTestCase {
     }
 }
 
+final class GroupKeyTests: XCTestCase {
+    func testGroupKeys() {
+        XCTAssertEqual(AudioProcessMonitor.groupKey(bundleID: "com.foo", owner: 5, simulator: false), "com.foo")
+        XCTAssertEqual(AudioProcessMonitor.groupKey(bundleID: "", owner: 5, simulator: false), "pid:5")
+        XCTAssertEqual(AudioProcessMonitor.groupKey(bundleID: nil, owner: 7, simulator: false), "pid:7")
+        XCTAssertEqual(AudioProcessMonitor.groupKey(bundleID: "com.apple.CoreSimulator.CoreSimulatorService", owner: 9, simulator: true),
+                       AudioProcessMonitor.simulatorKey)
+    }
+}
+
 final class PanelListingTests: XCTestCase {
     func testSilentAppLeavesPanelAfterTimeout() {
         let now = Date()
