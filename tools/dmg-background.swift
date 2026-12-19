@@ -19,7 +19,7 @@ func color(_ hex: UInt32, _ a: CGFloat = 1) -> NSColor {
     NSColor(srgbRed: CGFloat(hex >> 16 & 0xFF) / 255, green: CGFloat(hex >> 8 & 0xFF) / 255,
             blue: CGFloat(hex & 0xFF) / 255, alpha: a)
 }
-let cream = color(0xF3EEE6), ink = color(0x16181C), grey = color(0xA8A8AE), blue = color(0x4C8DFF), orange = color(0xFF6B3D)  // blue glow = app icon, orange path
+let cream = color(0xF3EEE6), ink = color(0x16181C), grey = color(0xA8A8AE), orange = color(0xFF6B3D)
 
 // Finder draws the 13 pt icon labels in black; these cream pills sit under them (centre y = iconY + iconSize/2 + 12, measured in a mounted DMG at icon size 128).
 let pillW: CGFloat = 120, pillH: CGFloat = 22, pillCY = iconY + iconSize / 2 + 12
@@ -34,8 +34,8 @@ func drawArt() {
     for gx in stride(from: CGFloat(20), to: W, by: 40) { for gy in stride(from: CGFloat(20), to: H, by: 40) {
         NSBezierPath(ovalIn: NSRect(x: gx - 1.3, y: gy - 1.3, width: 2.6, height: 2.6)).fill() } }
 
-    // Soft blue glow behind the app icon.
-    let glow = CGGradient(colorsSpace: cs, colors: [blue.withAlphaComponent(0.26).cgColor, blue.withAlphaComponent(0).cgColor] as CFArray, locations: [0, 1])!
+    // Soft orange glow behind the app icon.
+    let glow = CGGradient(colorsSpace: cs, colors: [orange.withAlphaComponent(0.26).cgColor, orange.withAlphaComponent(0).cgColor] as CFArray, locations: [0, 1])!
     cg.drawRadialGradient(glow, startCenter: CGPoint(x: appX, y: iconY), startRadius: 0,
                           endCenter: CGPoint(x: appX, y: iconY), endRadius: iconSize * 1.35, options: [])
 
