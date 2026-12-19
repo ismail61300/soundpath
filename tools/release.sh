@@ -31,10 +31,9 @@ fi
 codesign --verify --deep --strict "$APP"
 
 echo "== dmg"
-mkdir -p dist "$BUILD/dmg"
-cp -R "$APP" "$BUILD/dmg/"
-ln -s /Applications "$BUILD/dmg/Applications"
-hdiutil create -volname SoundPath -srcfolder "$BUILD/dmg" -ov -format UDZO dist/SoundPath.dmg >/dev/null
+mkdir -p dist
+tools/make-dmg.sh "$APP" dist/SoundPath.dmg
+[ -n "$IDENTITY" ] && codesign --timestamp -s "$IDENTITY" dist/SoundPath.dmg
 
 if [ -n "$IDENTITY" ] && xcrun notarytool history --keychain-profile soundpath-notary >/dev/null 2>&1; then
   echo "== notarizing"
